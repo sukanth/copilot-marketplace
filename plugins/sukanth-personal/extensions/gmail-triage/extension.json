@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "gmail-triage",
+      "displayName": "Gmail Triage Desk",
+      "description": "Catch up on hundreds of new emails in minutes: a keyboard-first Needs you \u2192 FYI \u2192 Bulk flow, plus a Needs attention radar and a confirmed Clean up for junk and spam.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "actions": [
+        {
+          "name": "status",
+          "description": "Check setup and sign-in state without exposing mailbox data or credentials."
+        },
+        {
+          "name": "set_client_config",
+          "description": "Import a user-designated local Google Desktop OAuth JSON file. Never pass credentials in chat.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              }
+            }
+          }
+        },
+        {
+          "name": "counts",
+          "description": "Report Gmail's own unread counters (Inbox conversations and messages, Primary and each tab) plus what Catch up listed, the count setting and the build ID. Numbers only; no mail content."
+        },
+        {
+          "name": "show_catch_up",
+          "description": "Start a fresh Catch up in the canvas and report only counts (new messages, conversations, needs you, FYI, bulk). Takes no Gmail action."
+        },
+        {
+          "name": "show_attention",
+          "description": "Show the Needs attention view in the canvas and report only its counts (total, awaiting reply, VIP, unread, important)."
+        },
+        {
+          "name": "show_cleanup",
+          "description": "Show the Clean up view in the canvas and report only summary counts. Never deletes; the user confirms deletions in the canvas."
+        },
+        {
+          "name": "refresh",
+          "description": "Refresh the displayed Gmail queue."
+        },
+        {
+          "name": "search",
+          "description": "Show a Gmail search in the canvas. Results stay in the canvas.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "query"
+            ],
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        {
+          "name": "list_threads",
+          "description": "Reload the current queue and report its displayed thread count."
+        },
+        {
+          "name": "get_thread",
+          "description": "Open a specific thread in the canvas without copying its messages into chat.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "threadId"
+            ],
+            "properties": {
+              "threadId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              }
+            }
+          }
+        },
+        {
+          "name": "archive",
+          "description": "Archive user-specified threads.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ids"
+            ],
+            "properties": {
+              "ids": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 25,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,128}$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "mark_read",
+          "description": "Set the read state of user-specified threads.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ids",
+              "read"
+            ],
+            "properties": {
+              "ids": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 25,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,128}$"
+                }
+              },
+              "read": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "name": "label",
+          "description": "Apply or remove an existing custom Gmail label.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ids",
+              "labelId",
+              "apply"
+            ],
+            "properties": {
+              "ids": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 25,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,128}$"
+                }
+              },
+              "labelId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              },
+              "apply": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "name": "draft_reply",
+          "description": "Save a user-requested Gmail draft reply. Does not send.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "threadId",
+              "messageId",
+              "body"
+            ],
+            "properties": {
+              "threadId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              },
+              "messageId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$"
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

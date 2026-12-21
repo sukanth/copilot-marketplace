@@ -1,0 +1,22 @@
+{
+  "name": "sukanth",
+  "metadata": {
+    "description": "Sukanth's personal Copilot plugins: skills, agents and canvas extensions synced to every machine.",
+    "version": "1.0.0"
+  },
+  "owner": {
+    "name": "Sukanth Gunda",
+    "url": "https://github.com/sukanth"
+  },
+  "plugins": [
+    {
+      "name": "sukanth-personal",
+      "source": "./plugins/sukanth-personal",
+      "version": "1.0.0",
+      "description": "Personal skills (autonomous-delivery, demo-video, pr-review, grilling, grill-me), the Bicep Planning agent and canvas extensions (Capability Atlas, Gmail Triage Desk, Personal To-Dos, Session Manager).",
+      "author": { "name": "Sukanth Gunda", "url": "https://github.com/sukanth" },
+      "keywords": ["skills", "agents", "canvas", "extensions", "personal"],
+      "category": "productivity"
+    }
+  ]
+}

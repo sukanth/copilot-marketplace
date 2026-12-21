@@ -1,0 +1,132 @@
+{
+  "video": {
+    "name": "Contoso Uploader 3.2",
+    "category": "Resumable uploads for large files",
+    "tagline": "Pick up where the network **left off**.",
+    "kind": "Feature update",
+    "icon": "cloud",
+    "footer": "Feature update · fictional example",
+    "date": "December 2, 2026",
+    "maxLength": "3:00"
+  },
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+7%",
+    "pronunciations": [{ "text": "Contoso", "alias": "Con toso" }]
+  },
+  "scenes": [
+    { "id": "title", "kind": "slide", "chapter": "Introduction", "slide": { "type": "title" },
+      "beats": [{ "id": "t1", "step": 1, "text": "Contoso Uploader 3.2: resumable uploads, for large files on unreliable networks." }] },
+
+    { "id": "hook", "kind": "slide", "chapter": "The problem",
+      "slide": { "type": "statement", "kicker": "01 · The problem",
+        "text": "A dropped connection restarted every upload from *zero*.",
+        "support": "On slow links, the largest files rarely finished: every retry sent the whole file again." },
+      "beats": [
+        { "id": "h1", "step": 1, "text": "A dropped connection used to restart every upload from the first byte." },
+        { "id": "h2", "step": 2, "text": "On slow links, the largest files rarely finished: every retry sent the whole file again." }] },
+
+    { "id": "change", "kind": "slide", "chapter": "What changed",
+      "slide": { "type": "compare", "kicker": "02 · What changed", "title": "Progress now survives a dropped connection",
+        "left": { "kicker": "Version 3.1", "title": "Restart", "tone": "orange",
+          "items": ["A drop discards all progress", "Every retry sends the whole file", "Large files on slow links rarely finish"] },
+        "right": { "kicker": "Version 3.2", "title": "Resume", "tone": "green",
+          "items": ["Progress is saved after every 8 MB chunk", "A retry sends only the missing chunks", "Same command, same flags"] },
+        "banner": "On by default: nothing to configure.", "bannerTone": "green", "bannerIcon": "check" },
+      "beats": [
+        { "id": "c1", "step": 1, "text": "Before, a drop discarded all progress, and every retry sent the whole file again." },
+        { "id": "c2", "step": 2, "text": "Now, progress is saved after every chunk, and a retry sends only what's missing." },
+        { "id": "c3", "step": 3, "text": "It's on by default, with the same command and the same flags." }] },
+
+    { "id": "demo-cli", "kind": "ui", "chapter": "Demo", "section": "A four-gigabyte upload",
+      "beats": [
+        { "id": "d1", "shot": "cli", "cam": "term", "hl": ["cmd0"], "label": "One command, a 4 GB file", "text": "Here's a four-gigabyte upload over an unreliable connection." },
+        { "id": "d2", "shot": "cli", "hl": ["drop"], "label": "Connection lost at chunk 312", "text": "At 61%, the connection drops," },
+        { "id": "d3", "shot": "cli", "hl": ["resume"], "label": "Resumes from the last confirmed chunk", "text": "and the upload resumes from chunk 312, with 2.4 gigabytes already confirmed." },
+        { "id": "d4", "shot": "cli", "hl": ["done"], "label": "Finished · 0 bytes re-sent", "text": "It finishes in seven minutes, without re-sending a single byte." },
+        { "id": "d5", "shot": "cli2", "hl": ["noresume"], "label": "--no-resume restores the 3.1 behavior", "text": "The no-resume flag restores the old behavior, for scripts that need it." }] },
+
+    { "id": "demo-app", "kind": "ui", "chapter": "Demo", "section": "In the desktop app",
+      "beats": [
+        { "id": "e1", "shot": "settings", "cam": "window", "hl": ["toggle"], "label": "Resume interrupted uploads · on", "text": "The desktop app shows the same setting, on by default." },
+        { "id": "e2", "shot": "settings", "hl": ["keep"], "label": "Partial uploads kept for 24 hours", "text": "Partial uploads are kept for twenty-four hours, then start over." }] },
+
+    { "id": "code", "kind": "ui", "chapter": "Under the hood", "section": "The code change",
+      "beats": [
+        { "id": "k1", "shot": "diff", "cam": "code", "hl": ["offset"], "label": "Start from the committed offset", "text": "In the code, an upload now starts from the server's committed offset," },
+        { "id": "k2", "shot": "diff", "hl": ["retry"], "label": "Network error: wait, then ask again", "text": "and a network error waits for the network, then asks for that offset again." }] },
+
+    { "id": "how", "kind": "slide", "chapter": "How a resume works",
+      "slide": { "type": "steps", "kicker": "How a resume works", "title": "Four steps from a drop to done",
+        "items": [
+          { "icon": "alert", "title": "Detect the drop", "text": "A network error stops the current chunk" },
+          { "icon": "clock", "title": "Wait for the network", "text": "Retries back off until it returns" },
+          { "icon": "search", "title": "Ask for the offset", "text": "The server reports its last confirmed chunk" },
+          { "icon": "play", "title": "Send the rest", "text": "Only the missing chunks travel", "tone": "green" }] },
+      "beats": [
+        { "id": "s1", "step": 2, "text": "A resume takes four steps: detect the drop, wait for the network," },
+        { "id": "s2", "step": 4, "text": "ask the server for its last confirmed chunk, and send only the rest." }] },
+
+    { "id": "flow", "kind": "three", "chapter": "Architecture",
+      "architecture": {
+        "subtitle": "Every chunk is confirmed before the next one leaves",
+        "legend": "Asks for the committed offset",
+        "stations": [
+          { "id": "client", "label": "Client", "shape": "user", "chip": "Your machine", "kicker": "Client", "title": "cu 3.2 on your machine", "lines": ["splits the file into **8 MB** chunks"] },
+          { "id": "queue", "label": "Queue", "shape": "queue", "chip": "Chunk queue", "kicker": "In the CLI", "title": "Chunk queue", "lines": ["**512 chunks**, sent in order"] },
+          { "id": "api", "label": "API", "shape": "api", "chip": "Upload API", "kicker": "Service", "title": "Upload API", "resource": "/v2/uploads", "lines": ["confirms each chunk as it lands"] },
+          { "id": "store", "label": "Storage", "shape": "store", "chip": "Blob storage", "kicker": "Storage", "title": "Blob storage", "resource": "contoso-media", "lines": ["records the **committed offset**"], "pointerLabel": "committed offset" }],
+        "signals": [{ "from": "client", "to": "api", "label": "Asks for the committed offset", "wide": true }]
+      },
+      "beats": [
+        { "id": "a1", "focus": "wide", "text": "Under the hood, four parts move every chunk." },
+        { "id": "a2", "focus": ["client", "queue"], "text": "On your machine, the CLI splits the file into eight-megabyte chunks and queues them in order." },
+        { "id": "a3", "focus": "api", "text": "The upload API confirms each chunk as it lands," },
+        { "id": "a4", "focus": "store", "text": "and storage records the committed offset, one chunk at a time." },
+        { "id": "a5", "focus": ["client", "api"], "text": "After a drop, the CLI asks for that offset, and resumes from there." }] },
+
+    { "id": "rollout", "kind": "slide", "chapter": "Rollout",
+      "slide": { "type": "timeline", "kicker": "Rollout", "title": "From preview to default",
+        "items": [
+          { "date": "Nov 10", "title": "Preview", "text": "Opt-in flag", "tone": "green" },
+          { "date": "Nov 24", "title": "Pilot", "text": "Three media teams", "tone": "green" },
+          { "date": "Dec 2", "title": "Available", "text": "On by default in 3.2", "tone": "blue", "now": true },
+          { "date": "Jan 2027", "title": "SDK", "text": "Same behavior in the Contoso SDK", "tone": "gray" }] },
+      "beats": [
+        { "id": "r1", "step": 2, "text": "Preview opened November 10, and three media teams piloted it from November 24." },
+        { "id": "r2", "step": 4, "text": "Version 3.2 is available today, and the SDK adopts it in January." }] },
+
+    { "id": "results", "kind": "slide", "chapter": "Results",
+      "slide": { "type": "metrics", "kicker": "Pilot results", "title": "Large uploads now finish",
+        "items": [
+          { "value": "97%", "label": "of large uploads completed", "delta": "up from 71%", "tone": "green" },
+          { "value": "6 s", "label": "median time to resume", "tone": "blue" },
+          { "value": "1.3 TB", "label": "less data re-sent per week", "tone": "green" }],
+        "caption": "Pilot, Nov 24 to Dec 1 · uploads over 1 GB · fictional example data" },
+      "beats": [
+        { "id": "m1", "step": 1, "text": "In the pilot, 97% of large uploads completed, up from 71%." },
+        { "id": "m2", "step": 2, "text": "A resume took six seconds at the median," },
+        { "id": "m3", "step": 3, "text": "and retries re-sent 1.3 terabytes less data every week." }] },
+
+    { "id": "trend", "kind": "slide", "chapter": "Weekly trend",
+      "slide": { "type": "image", "kicker": "Pilot results", "title": "Completions rose with each rollout stage", "src": "assets/completions.png",
+        "caption": "Share of uploads over 1 GB that completed, by week · fictional example data" },
+      "beats": [{ "id": "i1", "step": 1, "text": "Week by week, completions rose with each stage of the rollout." }] },
+
+    { "id": "you", "kind": "slide", "chapter": "What changes for you",
+      "slide": { "type": "cards", "kicker": "What changes for you", "title": "Nothing to do, unless you want the old behavior", "columns": 1,
+        "cards": [
+          { "icon": "check", "tone": "green", "title": "Nothing to configure", "text": "Resume is on for every upload in version 3.2" },
+          { "icon": "terminal", "title": "Scripts keep working", "text": "Same command and flags; `--no-resume` restores the 3.1 behavior" },
+          { "icon": "clock", "title": "Partial uploads kept for 24 hours", "text": "After that, an interrupted upload starts over" }] },
+      "beats": [
+        { "id": "y1", "step": 1, "text": "For most teams, nothing changes: resume is on for every upload." },
+        { "id": "y2", "step": 3, "text": "Scripts keep working, and partial uploads are kept for a full day." }] },
+
+    { "id": "close", "kind": "slide", "chapter": "Summary",
+      "slide": { "type": "statement", "kicker": "Contoso Uploader 3.2", "reveal": "together",
+        "text": "Large uploads now pick up where the network **left off**.", "support": "Available today · on by default · fictional example",
+        "chips": [{ "icon": "check", "tone": "green", "text": "97% completed" }, { "icon": "clock", "tone": "blue", "text": "6 s to resume" }, { "icon": "refresh", "tone": "blue", "text": "0 bytes re-sent" }] },
+      "beats": [{ "id": "z1", "step": 1, "text": "That's Contoso Uploader 3.2: large uploads pick up where the network left off." }] }
+  ]
+}

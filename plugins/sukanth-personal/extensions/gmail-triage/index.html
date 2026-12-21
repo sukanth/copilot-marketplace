@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="desk-key" content="__PAGE_KEY__">
+  <title>Gmail Triage Desk</title>
+  <link rel="stylesheet" href="/desk.css">
+  <script src="/renderer.js" defer></script>
+</head>
+<body>
+  <div id="topbar" class="topbar" role="progressbar" aria-label="Working" hidden></div>
+  <header class="masthead">
+    <div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1>Gmail Triage Desk</h1><p id="live" class="live" hidden><span class="dot"></span><span id="live-text">Live</span></p></div></div>
+    <span id="working" class="working" role="status" aria-live="polite" hidden><span class="spinner"></span><span id="working-text">Working…</span></span>
+    <div class="header-actions" id="account-actions" hidden>
+      <span class="account" id="account"></span>
+      <span id="header-buttons" class="icon-row"></span>
+    </div>
+  </header>
+
+  <main id="gate">
+    <div class="gate-card">
+      <div class="gate-hero"><span class="logo big" id="gate-logo" aria-hidden="true"></span>
+        <div><h2 id="gate-title">Connecting…</h2><p class="muted" id="gate-description"></p></div></div>
+      <div id="gate-actions" class="gate-actions"></div>
+      <form id="setup" autocomplete="off" hidden>
+        <ol class="steps">
+          <li><strong>Enable the Gmail API</strong><span>In Google Cloud, create a project and enable the Gmail API.</span></li>
+          <li><strong>Set up the consent screen</strong><span>In Google Auth Platform, add Branding and Audience. Keep it in Testing and add your Gmail address as a test user.</span></li>
+          <li><strong>Create a Desktop client</strong><span>Under Clients, create an OAuth client of type Desktop app and paste its ID and secret below, not into chat.</span></li>
+        </ol>
+        <label>Client ID<input name="clientId" required maxlength="250" spellcheck="false" placeholder="…apps.googleusercontent.com"></label>
+        <label>Client secret<input name="clientSecret" type="password" required maxlength="200" autocomplete="new-password"></label>
+        <div class="row"><button class="primary">Save on this computer</button><button type="button" id="back" class="ghost" hidden>Back</button></div>
+      </form>
+      <ul class="promises" id="promises"></ul>
+    </div>
+  </main>
+
+  <main id="desk" hidden>
+    <nav class="rail" id="rail" aria-label="Views"></nav>
+    <section id="catchup" class="view" aria-label="Catch up"></section>
+    <section id="lists" class="view split" hidden>
+      <div class="pane list-pane">
+        <div class="pane-head">
+          <form id="search" role="search"><input id="query" type="search" aria-label="Search Gmail" placeholder="Search Gmail" maxlength="500"></form>
+          <div class="title-row"><h2 id="list-title"></h2><span id="list-meta" class="muted small"></span></div>
+          <p id="list-summary" class="summary" hidden></p>
+          <div id="bulk" class="bulk-bar" hidden></div>
+        </div>
+        <div class="scroll" id="threads" aria-live="polite"></div>
+      </div>
+      <div class="pane reader-pane" id="reader" aria-label="Conversation"></div>
+    </section>
+    <section id="cleanup" class="view" aria-label="Clean up" hidden></section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <dialog id="decision"><form method="dialog">
+    <h2 id="decision-title"></h2><p id="decision-copy" class="muted"></p>
+    <label id="label-field" hidden>Gmail label<select id="label-select"></select></label>
+    <div class="row end">
+      <button value="cancel" class="ghost" autofocus>Cancel</button><button id="remove-label" class="ghost" hidden value="remove">Remove label</button>
+      <button id="accept-decision" class="primary" value="accept">Confirm</button>
+    </div>
+  </form></dialog>
+  <dialog id="thread-dialog" class="sheet" aria-label="Conversation"><div id="thread-sheet"></div></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><h2 id="help-title">Keyboard shortcuts</h2><div id="help-body" class="help-grid"></div>
+    <div class="row end"><button class="primary" id="close-help">Got it</button></div></dialog>
+  <dialog id="vip-dialog">
+    <h2>VIP senders</h2>
+    <p class="muted">One email address or <code>@domain.com</code> per line. VIPs always reach Needs you and are never bulk-cleaned.</p>
+    <textarea id="vip-editor" spellcheck="false" aria-label="VIP senders"></textarea>
+    <div class="row end"><button id="close-vips" class="ghost">Cancel</button><button id="save-vips" class="primary">Save VIPs</button></div>
+  </dialog>
+  <dialog id="queue-dialog">
+    <h2>Saved queues</h2>
+    <p class="muted">Name a queue and use any Gmail search, such as <code>is:unread has:attachment</code>.</p>
+    <div id="queue-editor"></div>
+    <div class="row end"><button id="add-queue" class="ghost">Add queue</button><button id="close-queues" class="ghost">Cancel</button><button id="save-queues" class="primary">Save queues</button></div>
+  </dialog>
+</body>
+</html>

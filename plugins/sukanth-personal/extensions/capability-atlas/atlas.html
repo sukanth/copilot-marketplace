@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capability Atlas</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+:root { --status-bar-color: var(--cp-bg); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 14px/1.5 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+main { max-width: 1280px; margin: auto; padding: clamp(16px, 4vw, 44px); }
+header, .bar, .paging, .dialog-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 44px); letter-spacing: -.04em; line-height: 1.1; margin: 6px 0 8px; }
+h2 { font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--cp-accent); }
+.muted, small { color: var(--cp-text-muted); }
+button, select, input { font: inherit; color: inherit; }
+button, select, input { min-height: 36px; border: 1px solid var(--cp-border-strong); border-radius: .625rem; background: var(--cp-surface); padding: 6px 12px; }
+button { cursor: pointer; }
+button:hover:enabled, .card[aria-pressed="true"], tr.selected td { background: var(--cp-accent-soft); }
+button:disabled, select:disabled { opacity: .58; cursor: default; }
+:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 2px; }
+.primary { background: var(--cp-accent); border-color: var(--cp-accent); color: var(--cp-accent-fg); }
+.primary:hover:enabled { background: var(--cp-accent-hover); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 8px; margin: 24px 0 16px; }
+.card { text-align: left; min-width: 0; background: var(--cp-bg-elevated); border: 1px solid var(--cp-border); border-radius: 16px; padding: 9px 12px; }
+.card[aria-pressed="true"] { border-color: var(--cp-accent); }
+.card strong { display: block; font-size: 23px; font-variant-numeric: tabular-nums; }
+.origins { margin: 0 0 16px; }
+.origins .meter { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--cp-surface-soft); margin-bottom: 8px; }
+.origins .meter span { display: block; min-width: 2px; }
+.origins .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--cp-border); background: var(--cp-bg-elevated); font-size: 12px; }
+.chip[aria-pressed="true"] { border-color: var(--cp-accent); background: var(--cp-accent-soft); }
+.chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.chip b { font-variant-numeric: tabular-nums; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters input { flex: 1 1 200px; min-width: 0; }
+select { max-width: 100%; }
+.bar { margin: 8px 0; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, .42fr); align-items: start; gap: 12px; }
+.sheet, aside { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; min-width: 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--cp-border); }
+th { color: var(--cp-text-muted); font-weight: 600; white-space: nowrap; }
+td { overflow-wrap: anywhere; }
+.item { min-height: 30px; padding: 2px 4px; background: none; border: none; text-align: left; font-weight: 600; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: 2px 7px; background: var(--cp-surface-soft); border-radius: .625rem; white-space: nowrap; font-size: 11px; }
+.badge.accent { background: var(--cp-accent-soft); color: var(--cp-accent); }
+aside { padding: 16px; overflow-wrap: anywhere; }
+aside h2 { margin: 8px 0; }
+aside p { white-space: pre-wrap; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; }
+dt { color: var(--cp-text-muted); }
+dd { margin: 0; }
+code { font-family: Consolas, "Courier New", Courier, monospace; }
+.paging { padding: 10px 12px; }
+.empty { padding: 24px 12px; text-align: center; }
+#notice { margin: 10px 0; padding: 8px 12px; border: 1px solid var(--cp-border); border-left: 3px solid var(--cp-accent); border-radius: .625rem; background: var(--cp-bg-elevated); }
+dialog { max-width: min(440px, calc(100vw - 32px)); background: var(--cp-surface); color: var(--cp-text); border: 1px solid var(--cp-border); border-radius: 16px; padding: 20px; }
+dialog::backdrop { background: var(--cp-overlay); }
+.dialog-actions { justify-content: flex-end; margin-top: 16px; }
+@media (max-width: 740px) { .layout { grid-template-columns: minmax(0, 1fr); } aside { order: -1; } aside.placeholder { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="eyebrow">Copilot / Current session</p><h1>Capability Atlas</h1>
+    <p class="muted">See what Copilot can use, where it came from, and what you can change.</p></div>
+    <div><button id="settings">Open settings</button> <button id="refresh" class="primary">Refresh</button></div>
+  </header>
+  <nav id="stats" class="stats" aria-label="Capability types"></nav>
+  <section id="origins" class="origins" aria-label="Where items come from"></section>
+  <div class="filters" role="search" aria-label="Filter inventory">
+    <input id="search" type="search" aria-label="Search inventory" placeholder="Search name, provider, or source…">
+    <select id="origin" aria-label="Filter by origin"><option value="">All origins</option></select>
+    <select id="status" aria-label="Filter by status"><option value="">All statuses</option></select>
+    <button id="reset" hidden>Clear filters</button>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <div class="bar"><strong id="count" aria-live="polite">Loading inventory…</strong><small id="fresh"></small></div>
+  <div class="layout">
+    <section class="sheet" aria-label="Matching capabilities">
+      <div class="table-wrap">
+        <table id="table" hidden>
+          <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Origin</th><th scope="col">Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty muted" hidden></p>
+      <div id="paging" class="paging" hidden><button id="prev">Previous</button><small id="page"></small><button id="next">Next</button></div>
+    </section>
+    <aside id="detail" class="placeholder" aria-label="Capability details"></aside>
+  </div>
+</main>
+<dialog id="confirm">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <p class="muted">This changes availability for the current session only.</p>
+    <div class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button class="primary" value="apply" id="apply"></button></div>
+  </form>
+</dialog>
+<script>
+const types = { All: "All items", Skill: "Skills", "MCP server": "MCP servers", Plugin: "Plugins", Tool: "Tools", Agent: "Agents", Canvas: "Canvases", Extension: "Extensions", Marketplace: "Marketplaces" };
+const settingsTabs = { Skill: "skills", "MCP server": "mcp", Plugin: "plugins", Agent: "agents", Canvas: "canvases", Marketplace: "catalog" };
+const $ = id => document.getElementById(id);
+const make = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+const pageSize = 25;
+const initial = new URLSearchParams(location.search).get("kind");
+let kind = Object.hasOwn(types, initial) ? initial : "All", page = 0, selected, pending, data, busy = false, message = "";
+let focused;
+const key = row => JSON.stringify([row.kind, row.id]);
+
+async function request(path, body) {
+  const response = await fetch(path, {
+    method: body === undefined ? "GET" : "POST",
+    headers: { "X-Capability-Atlas": "1", ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Request failed.");
+  return result;
+}
+
+function options(element, label, values) {
+  const previous = element.value;
+  element.replaceChildren(new Option(label, ""), ...[...new Set(values)].sort().map(v => new Option(v, v)));
+  if ([...element.options].some(o => o.value === previous)) element.value = previous;
+}
+
+function renderDetail(row) {
+  const detail = $("detail");
+  detail.classList.toggle("placeholder", !row);
+  detail.replaceChildren();
+  if (!row) {
+    detail.append(make("p", "Details", "eyebrow"), make("p", "Select an item to see its source, provider, and available controls.", "muted"));
+    return;
+  }
+  detail.append(make("p", types[row.kind], "eyebrow"), make("h2", row.name));
+  if (row.description) detail.append(make("p", row.description, "muted"));
+  const list = make("dl");
+  for (const [label, value] of Object.entries({ Origin: row.origin, Source: row.source, Provider: row.provider, Status: row.status, ID: row.id, Notes: row.detail })) {
+    if (value) list.append(make("dt", label), make("dd", value));
+  }
+  detail.append(list);
+  if (row.toggle) {
+    const enable = row.status === "Disabled";
+    const verb = enable ? "Enable" : "Disable";
+    const button = make("button", `${verb} for this session`);
+    button.disabled = busy;
+    button.addEventListener("click", () => {
+      pending = { kind: row.kind, id: row.id, enable };
+      $("confirm-title").textContent = `${verb} ${row.name}?`;
+      $("apply").textContent = verb;
+      $("confirm").returnValue = "cancel";
+      $("confirm").showModal();
+    });
+    detail.append(button);
+  } else if (settingsTabs[row.kind]) {
+    const button = make("button", "Open native settings");
+    button.disabled = busy;
+    button.addEventListener("click", () => run("settings", { tab: settingsTabs[row.kind] }));
+    detail.append(button);
+  }
+}
+
+function render() {
+  $("refresh").disabled = busy;
+  $("settings").disabled = busy;
+  const items = data?.items ?? [];
+  $("stats").replaceChildren(...Object.entries(types).map(([type, label]) => {
+    const button = make("button", undefined, "card");
+    const count = type === "All" ? items.length : items.filter(row => row.kind === type).length;
+    button.append(make("strong", data && !data.unavailable.includes(type) ? String(count) : "—"), make("span", label));
+    button.setAttribute("aria-pressed", type === kind);
+    button.addEventListener("click", () => { kind = type; page = 0; selected = undefined; render(); $("stats").children[Object.keys(types).indexOf(type)].focus(); });
+    return button;
+  }));
+  const palette = { Local: "#2da44e", Marketplace: "#8250df", "Host app": "#0969da", "Built-in": "#57606a", Plugin: "#bf8700",
+    Custom: "#cf222e", Managed: "#1b7c83", "Direct install": "#e16f24", Provider: "#6e7781", Explicit: "#9a6700", Unknown: "#afb8c1" };
+  const inKind = items.filter(row => kind === "All" || row.kind === kind);
+  const byOrigin = Object.entries(Object.groupBy(inKind, row => row.origin)).map(([o, rows]) => [o, rows.length]).sort((a, b) => b[1] - a[1]);
+  const meter = make("div", undefined, "meter"), chips = make("div", undefined, "chips");
+  meter.setAttribute("aria-hidden", "true");
+  for (const [o, n] of byOrigin) {
+    const seg = make("span"); seg.style.width = `${(n / Math.max(1, inKind.length)) * 100}%`; seg.style.background = palette[o] ?? "#8c959f"; seg.title = `${o}: ${n}`;
+    meter.append(seg);
+    const chip = make("button", undefined, "chip"), dot = make("i");
+    dot.style.background = palette[o] ?? "#8c959f";
+    chip.append(dot, make("span", o), make("b", n.toLocaleString()));
+    chip.setAttribute("aria-pressed", $("origin").value === o);
+    chip.title = `Show only ${o} items`;
+    chip.addEventListener("click", () => { $("origin").value = $("origin").value === o ? "" : o; filtersChanged(); });
+    chips.append(chip);
+  }
+  $("origins").hidden = !byOrigin.length;
+  $("origins").replaceChildren(...(byOrigin.length ? [meter, chips] : []));
+  const query = $("search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const source = $("origin").value, status = $("status").value;
+  const filtered = items.filter(row => {
+    if ((kind !== "All" && row.kind !== kind) || (source && row.origin !== source) || (status && row.status !== status)) return false;
+    const haystack = [row.name, row.id, row.kind, row.provider, row.source, row.description, row.detail].filter(Boolean).join(" ").toLowerCase();
+    return query.every(word => haystack.includes(word));
+  }).sort((a, b) => a.name.localeCompare(b.name) || a.kind.localeCompare(b.kind));
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  page = Math.min(page, totalPages - 1);
+  const visible = filtered.slice(page * pageSize, (page + 1) * pageSize);
+  $("table").hidden = !visible.length;
+  $("rows").replaceChildren(...visible.map(row => {
+    const tr = make("tr"), button = make("button", row.name, "item");
+    const active = selected === key(row);
+    tr.classList.toggle("selected", active);
+    button.setAttribute("aria-pressed", active);
+    button.addEventListener("click", () => {
+      selected = key(row); focused = selected; render();
+      if (matchMedia("(max-width: 740px)").matches) $("detail").scrollIntoView({ block: "nearest" });
+    });
+    const name = make("td"), badge = make("td");
+    name.append(button);
+    badge.append(make("span", row.origin, `badge${["Local", "Marketplace"].includes(row.origin) ? " accent" : ""}`));
+    tr.append(name, make("td", row.kind), badge, make("td", row.status));
+    if (focused === key(row)) queueMicrotask(() => button.focus({ preventScroll: true }));
+    return tr;
+  }));
+  focused = undefined;
+  $("count").textContent = data ? `${filtered.length.toLocaleString()} of ${items.length.toLocaleString()} items` : busy ? "Loading inventory…" : "Inventory unavailable";
+  $("fresh").textContent = data ? `Updated ${new Date(data.updatedAt).toLocaleTimeString()}` : "";
+  $("paging").hidden = totalPages < 2;
+  $("page").textContent = `Page ${page + 1} of ${totalPages}`;
+  $("prev").disabled = page === 0;
+  $("next").disabled = page === totalPages - 1;
+  $("empty").hidden = !data || visible.length > 0;
+  $("empty").textContent = data?.unavailable.includes(kind) ? `${types[kind]} are not available from this runtime right now.` : "No matching items.";
+  $("reset").hidden = !query.length && !source && !status && kind === "All";
+  const configNote = data?.mode === "config"
+    ? `Showing your installed configuration from disk, because this panel was opened outside a chat. ${data.snapshotAt
+      ? `Tools come from the last chat snapshot (${new Date(data.snapshotAt).toLocaleString()}).` : "Open the Atlas from a chat once to capture tools."} Per-session on/off controls are available when opened from a chat.`
+    : "";
+  const notices = [message, configNote, data?.unavailable.length ? `Not reported by the runtime: ${data.unavailable.map(k => types[k] ?? k).join(", ")}.` : ""].filter(Boolean);
+  $("notice").hidden = !notices.length;
+  $("notice").textContent = notices.join(" ");
+  renderDetail(visible.find(row => key(row) === selected));
+}
+
+async function run(path, body) {
+  if (busy) return;
+  busy = true;
+  message = "";
+  render();
+  try {
+    const result = await request(path, body);
+    if (path === "settings") message = "Opened Agency Session Settings.";
+    else {
+      data = result;
+      options($("origin"), "All origins", data.items.map(row => row.origin));
+      options($("status"), "All statuses", data.items.map(row => row.status));
+      if (path === "toggle") {
+        const row = data.items.find(row => row.kind === body.kind && row.id === body.id);
+        message = row?.status === (body.enable ? "Enabled" : "Disabled")
+          ? `${row.name}: ${row.status.toLowerCase()} for this session.`
+          : "Copilot accepted the request, but the new state was not confirmed. Refresh to check.";
+      }
+    }
+  } catch (error) {
+    message = error.message || "Could not reach Copilot.";
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
+$("refresh").addEventListener("click", () => run("inventory"));
+$("settings").addEventListener("click", () => run("settings", { tab: settingsTabs[kind] || "catalog" }));
+$("confirm").addEventListener("close", () => {
+  if ($("confirm").returnValue === "apply" && pending) run("toggle", pending);
+  pending = undefined;
+});
+const filtersChanged = () => { page = 0; selected = undefined; render(); };
+$("search").addEventListener("input", filtersChanged);
+$("origin").addEventListener("change", filtersChanged);
+$("status").addEventListener("change", filtersChanged);
+$("reset").addEventListener("click", () => {
+  $("search").value = $("origin").value = $("status").value = "";
+  kind = "All"; filtersChanged(); $("search").focus();
+});
+$("prev").addEventListener("click", () => { page--; render(); if ($("prev").disabled) $("next").focus(); });
+$("next").addEventListener("click", () => { page++; render(); if ($("next").disabled) $("prev").focus(); });
+run("inventory");
+</script>
+</body>
+</html>

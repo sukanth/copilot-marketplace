@@ -1,0 +1,23 @@
+{
+  "video": {
+    "name": "TODO Name",
+    "category": "TODO category line",
+    "tagline": "TODO one-line tagline",
+    "kind": "TODO kind label",
+    "icon": "scan",
+    "date": "TODO date",
+    "maxLength": "3:00"
+  },
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+7%",
+    "pronunciations": []
+  },
+  "scenes": [
+    { "id": "title", "kind": "slide", "chapter": "Introduction", "slide": { "type": "title" },
+      "beats": [{ "id": "t1", "step": 1, "text": "TODO Name: TODO what it is, in one line." }] },
+    { "id": "close", "kind": "slide", "chapter": "Summary",
+      "slide": { "type": "statement", "kicker": "In short", "text": "TODO the one sentence to remember." },
+      "beats": [{ "id": "z1", "step": 1, "text": "TODO the one sentence to remember." }] }
+  ]
+}

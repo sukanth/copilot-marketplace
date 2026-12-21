@@ -1,0 +1,18 @@
+@@ -41,14 +41,24 @@ export async function upload(file, target, opts) {
+   const chunks = split(file, CHUNK_SIZE);
+-  for (const chunk of chunks) {
+-    await withRetry(() => put(target, chunk));
+-  }
++  let next = await committedOffset(target, file.id);
++  while (next < chunks.length) {
++    try {
++      await put(target, chunks[next]);
++      next += 1;
++    } catch (err) {
++      if (!isNetworkError(err) || !opts.resume) throw err;
++      await waitForNetwork();
++      next = await committedOffset(target, file.id);
++    }
++  }
+   return finalize(target, file.id);
+ }

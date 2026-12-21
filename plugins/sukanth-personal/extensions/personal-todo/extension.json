@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "personal-todo",
+      "displayName": "Personal To-Dos",
+      "description": "A personal task manager with My Day, Important, Planned, custom lists, priorities, due dates, search, and completion tracking.",
+      "actions": [
+        {
+          "name": "create_task",
+          "description": "Create a to-do task.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "list": { "type": "string" },
+              "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+              "dueDate": { "type": ["string", "null"] },
+              "notes": { "type": "string" },
+              "important": { "type": "boolean" },
+              "myDay": { "type": "boolean" }
+            },
+            "required": ["title"]
+          }
+        },
+        {
+          "name": "list_tasks",
+          "description": "Find and filter tasks by text, list, smart view, or completion status.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": { "type": "string" },
+              "list": { "type": "string" },
+              "status": { "type": "string", "enum": ["all", "open", "completed"] },
+              "view": { "type": "string", "enum": ["all", "myDay", "important", "planned", "tasks"] }
+            }
+          }
+        },
+        {
+          "name": "update_task",
+          "description": "Edit task details, mark a task important, add it to My Day, or change its completion state.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "list": { "type": "string" },
+              "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+              "dueDate": { "type": ["string", "null"] },
+              "notes": { "type": "string" },
+              "completed": { "type": "boolean" },
+              "important": { "type": "boolean" },
+              "myDay": { "type": "boolean" }
+            },
+            "required": ["id"]
+          }
+        },
+        {
+          "name": "delete_task",
+          "description": "Delete a to-do task by id.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" }
+            },
+            "required": ["id"]
+          }
+        }
+      ]
+    }
+  ]
+}

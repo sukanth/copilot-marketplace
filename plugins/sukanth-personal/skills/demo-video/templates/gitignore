@@ -1,0 +1,11 @@
+# Dependencies and generated media
+node_modules/
+audio/cache/
+capture/shots/
+slides/png/
+three/frames/
+three/stills/
+three/*.json
+out/
+# Sign-in state for capture: contains session cookies, never commit or share it
+capture/auth.json

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "capability-atlas",
+      "displayName": "Capability Atlas",
+      "description": "Search and manage Copilot skills, MCP servers, plugins, tools, agents, canvases, extensions, and marketplace sources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": { "enum": ["All", "Skill", "MCP server", "Plugin", "Tool", "Agent", "Canvas", "Extension", "Marketplace"] }
+        },
+        "additionalProperties": false
+      },
+      "actions": [
+        {
+          "name": "inventory_summary",
+          "description": "Return counts by capability type and origin from live session metadata."
+        }
+      ]
+    }
+  ]
+}

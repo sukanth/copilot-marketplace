@@ -1,0 +1,416 @@
+{
+  "video": {
+    "name": "SpendLens",
+    "category": "Spend drift detection in Contoso Finance",
+    "tagline": {"text": "What a budget approved, versus what was actually spent.", "intent": "approved", "reality": "spent"},
+    "kind": "Executive walkthrough",
+    "icon": "scan",
+    "environment": "Contoso pilot",
+    "status": "fictional example",
+    "date": "December 2, 2026",
+    "maxLength": "4:00"
+  },
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+7%",
+    "pronunciations": [{"text": "SpendLens", "alias": "Spend Lens"}, {"text": "contosofin-prod", "alias": "Contoso fin prod"}]
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "slide",
+      "chapter": "Introduction",
+      "slide": {"type": "title"},
+      "beats": [{"id": "t1", "step": 1, "text": "SpendLens: spend drift detection, built into Contoso Finance."}]
+    },
+    {
+      "id": "problem",
+      "kind": "slide",
+      "chapter": "The problem",
+      "slide": {
+        "type": "problem",
+        "title": ["Budgets approve spending fast.", "Nothing verifies what was actually spent."],
+        "flow": [
+          {"icon": "clip", "title": "Budget approved", "text": "Pre-approves a class of routine purchases"},
+          {"icon": "check", "title": "Purchases auto-approved", "text": "Matched on what each request **declares**"},
+          {"icon": "dollar", "title": "Paid", "text": "Invoice checked against the purchase order"}
+        ],
+        "stats": [{"value": "12,480", "label": "purchases ran under a budget"}, {"value": "860", "label": "budgets"}, {"value": "41", "label": "cost centers"}],
+        "statsCaption": "Last 30 days · SpendLens analysis of Dec 2, 2026",
+        "gap": "Gap: nothing compares what was spent with what the budget approved",
+        "symptomsLabel": "Budgets drift:",
+        "symptoms": ["Scope grows", "Vendor lists go stale", "Too vague to verify"],
+        "banner": "Finance reviewers and budget owners have no view of that gap."
+      },
+      "beats": [
+        {"id": "p1", "step": 1, "text": "A budget pre-approves routine purchases, so matching purchases are approved automatically."},
+        {"id": "p2", "step": 2, "text": "In thirty days, 12,480 purchases ran under 860 budgets."},
+        {
+          "id": "p3",
+          "step": 3,
+          "text": "But every check stops at the request. Nothing compares what was actually spent with what the budget approved."
+        },
+        {"id": "p4", "step": 5, "text": "Budgets drift: scope grows, vendor lists go stale, and no one sees the gap."}
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "slide",
+      "chapter": "The solution",
+      "slide": {
+        "type": "solution",
+        "title": "Verification after approval",
+        "intent": {"icon": "clip", "title": "Approved in the budget", "text": "The vendors and scope the budget was approved for"},
+        "reality": {"icon": "dollar", "title": "Observed in the purchase", "text": "What each purchase actually paid for"},
+        "outcomes": [
+          {"tone": "green", "title": "Within budget", "text": "Everything compared matches what the budget approved."},
+          {"tone": "orange", "title": "Potential drift", "text": "Something bought differs from the budget: a prompt to look, not a conclusion."},
+          {"tone": "gray", "title": "Insufficient signal", "text": "The budget or invoice is missing or too vague, so SpendLens doesn't guess."}
+        ],
+        "capabilities": [
+          {"icon": "list", "text": "Ranks budgets by review priority"},
+          {"icon": "repeat", "text": "Recurring vs. one-off"},
+          {"icon": "clip", "text": "Flags vague budgets"}
+        ],
+        "guarantee": "Read-only: never blocks a purchase, freezes a budget, or writes to the ledger."
+      },
+      "beats": [
+        {"id": "s1", "step": 1, "text": "SpendLens closes that gap: it compares what each budget approved with what its purchases actually spent."},
+        {"id": "s2", "step": 2, "text": "Each purchase gets one of three outcomes: within budget, potential drift, or insufficient signal."},
+        {"id": "s3", "step": 3, "text": "It ranks budgets by review priority and flags budgets too vague to check."},
+        {"id": "s4", "step": 4, "text": "And it's read-only: it never blocks a purchase or freezes a budget."}
+      ]
+    },
+    {
+      "id": "ui-overview",
+      "kind": "ui",
+      "chapter": "Live walkthrough",
+      "section": "Overview",
+      "beats": [
+        {
+          "id": "w1",
+          "shot": "ov",
+          "cam": {"box": "top", "width": 1600},
+          "hl": ["nav"],
+          "label": "Overview · Budget quality · Data health",
+          "text": "Here's the live dashboard in the Contoso pilot."
+        },
+        {
+          "id": "w2",
+          "shot": "ov",
+          "cam": {"box": "top", "width": 1600},
+          "hl": ["fresh"],
+          "label": "When it ran · how fresh each source is",
+          "text": "The freshness bar shows when the analysis ran and how current each source is."
+        },
+        {
+          "id": "w3",
+          "shot": "ov",
+          "cam": {"box": "tools", "width": 1600},
+          "hl": [["pad", "lookup", 6], ["pad", "filters", 6]],
+          "label": "Look up anything · filter every number",
+          "text": "Lookup finds any purchase or budget, and filters scope every number."
+        }
+      ]
+    },
+    {
+      "id": "ui-headline",
+      "kind": "ui",
+      "chapter": "Live walkthrough",
+      "section": "Headline numbers",
+      "beats": [
+        {
+          "id": "k1",
+          "shot": "ov",
+          "cam": {"box": "cards", "width": 1600},
+          "hl": [["pad", "cards", 6]],
+          "label": "The headline",
+          "text": "The four cards are the headline."
+        },
+        {
+          "id": "k2",
+          "shot": "ov",
+          "cam": {"box": "card2", "width": 1100},
+          "hl": [["pad", "card2", 4]],
+          "label": "Potential drift",
+          "text": "6%, 748 purchases, show potential drift,"
+        },
+        {
+          "id": "k3",
+          "shot": "ov",
+          "cam": {"box": "card3", "width": 1100},
+          "hl": [["pad", "card3", 4]],
+          "label": "Insufficient signal",
+          "text": "and 85% are insufficient signal: the budget doesn't say enough to check."
+        }
+      ]
+    },
+    {
+      "id": "ui-coverage",
+      "kind": "ui",
+      "chapter": "Live walkthrough",
+      "section": "Coverage",
+      "beats": [
+        {
+          "id": "c1",
+          "shot": "ov",
+          "cam": {"box": "wf", "width": 1600},
+          "hl": ["wf"],
+          "label": "Coverage waterfall",
+          "text": "The coverage waterfall explains why."
+        },
+        {
+          "id": "c2",
+          "shot": "ov",
+          "cam": {"box": "wf", "width": 1600},
+          "hl": ["wf1"],
+          "label": "The biggest lever: budgets that list their vendors",
+          "text": "Only 3,120 come from budgets that list their vendors: the biggest lever."
+        },
+        {
+          "id": "c3",
+          "shot": "ov",
+          "cam": {"box": "wf", "width": 1600},
+          "hl": ["wf3"],
+          "label": "748 of 1,610 compared, about 46%",
+          "text": "Of the 1,610 with an invoice, 748, about 46%, paid a vendor the budget never approved."
+        }
+      ]
+    },
+    {
+      "id": "ui-ranked",
+      "kind": "ui",
+      "chapter": "Live walkthrough",
+      "section": "Budgets, ranked",
+      "beats": [
+        {
+          "id": "r1",
+          "shot": "ov",
+          "cam": {"box": "rank", "width": 1600},
+          "hl": ["rankHead"],
+          "label": "Ranked by review priority",
+          "text": "Below, budgets are ranked by review priority."
+        },
+        {
+          "id": "r2",
+          "shot": "ov",
+          "cam": {"box": "rank", "width": 1600},
+          "hl": ["colVendors", "colRisk", "colOutcomes"],
+          "label": "Approved vendors · risk mix · outcomes",
+          "text": "Each row shows the approved vendors, the risk mix, and an outcome bar."
+        }
+      ]
+    },
+    {
+      "id": "ui-drill",
+      "kind": "ui",
+      "chapter": "Live walkthrough",
+      "section": "Drill-down",
+      "beats": [
+        {
+          "id": "d1",
+          "shot": "ovOpen",
+          "click": "row0Toggle",
+          "reveal": ["expand", "row0"],
+          "cam": {"box": "evidence", "width": 1600},
+          "hl": ["row0"],
+          "label": "Top-ranked budget",
+          "text": "The top budget: nine purchases, most of them potential drift."
+        },
+        {
+          "id": "d2",
+          "shot": "ovOpen",
+          "cam": {"box": "evidence", "width": 1240},
+          "hl": ["evA"],
+          "label": "Approved in the budget",
+          "text": "Approved: one vendor, Fabrikam."
+        },
+        {
+          "id": "d3",
+          "shot": "ovOpen",
+          "cam": {"box": "evidence", "width": 1240},
+          "hl": ["evO", "evR"],
+          "label": "Observed in the purchase: outside the budget",
+          "text": "Observed: Northwind. Outside the budget."
+        },
+        {
+          "id": "d4",
+          "shot": "ovOpen",
+          "cam": {"box": "rank", "width": 1600},
+          "hl": ["rec0"],
+          "label": "Recurring: fix the budget",
+          "text": "The same difference repeats, so the budget is marked recurring: fix the budget first."
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "kind": "slide",
+      "chapter": "What it checks",
+      "slide": {
+        "type": "checks",
+        "title": "One comparison, wrapped in guardrails",
+        "left": {"heading": "Approved in the budget", "value": "Vendor list", "example": "fabrikam", "source": "Budget record · approved Nov 3, 2026"},
+        "operator": {"symbol": "∈ ?", "text": "Set membership:\nevery vendor paid\nmust be approved"},
+        "right": {"heading": "Observed in the purchase", "value": "Vendor paid", "example": "northwind", "source": "Invoice ledger"},
+        "normalize": {"label": "Normalize both sides", "steps": ["Trim spaces", "Lower-case", "Drop legal suffix"], "last": "Unreadable vendor → Can't tell"},
+        "guardrails": {
+          "title": "Whole-purchase guardrails",
+          "fallback": "else Insufficient signal",
+          "items": [
+            "Budget record found and current (under 24 hours old)",
+            "Budget not edited after the purchase was approved",
+            "Invoice recorded for the purchase (48-hour grace period)"
+          ]
+        },
+        "rollup": {
+          "title": "Roll-up",
+          "rules": [
+            {"tone": "orange", "when": "Any vendor outside", "then": "Potential drift"},
+            {"tone": "gray", "when": "Any gap", "then": "Insufficient signal"},
+            {"tone": "green", "when": "All within", "then": "Within budget"}
+          ],
+          "note": "Amount orders results, never decides them.\nSame difference in 3 or more purchases in 30 days → **Recurring**."
+        }
+      },
+      "beats": [
+        {"id": "ch1", "step": 2, "text": "Today it makes one comparison: each purchase's vendor against the budget's approved vendors."},
+        {"id": "ch2", "step": 3, "text": "Names are normalized, and an unreadable vendor reads can't tell, never outside."},
+        {"id": "ch3", "step": 4, "text": "First, guardrails: a current budget, no edit after approval, and an invoice, or it's insufficient signal."},
+        {"id": "ch4", "step": 5, "text": "Anything outside is potential drift; amount sets the order, never the outcome."}
+      ]
+    },
+    {
+      "id": "arch",
+      "kind": "three",
+      "chapter": "Architecture",
+      "architecture": {
+        "subtitle": "The live data path, read-only from end to end",
+        "legend": "Starts a run · checks for newer data",
+        "stations": [
+          {
+            "id": "sources",
+            "label": "Sources",
+            "shape": "db",
+            "items": [
+              {
+                "chip": "contosofin-prod",
+                "kicker": "Data cluster",
+                "title": "Budgets and purchases",
+                "resource": "contosofin-prod.westus",
+                "lines": ["**Ledger** · budgets, purchases, approvals"]
+              },
+              {
+                "chip": "invoice-ledger",
+                "kicker": "Data cluster · invoices",
+                "title": "Invoices",
+                "resource": "invoice-ledger.eastus",
+                "lines": ["**Payables** · invoice lines per purchase"]
+              }
+            ]
+          },
+          {
+            "id": "compute",
+            "label": "Compute",
+            "shape": "job",
+            "phases": ["Claim", "Read 30 days", "Compare", "Write", "Publish"],
+            "chip": "Analysis job",
+            "kicker": "Container job",
+            "title": "Analysis job",
+            "resource": "spendlens-analysis",
+            "lines": ["every 6 hours or on Refresh · own managed identity"]
+          },
+          {
+            "id": "store",
+            "label": "Store",
+            "shape": "store",
+            "pointerLabel": "current snapshot",
+            "chip": "Database",
+            "kicker": "Document database",
+            "title": "Immutable snapshots",
+            "resource": "5 SpendLens containers",
+            "lines": ["a run publishes by moving one pointer;", "readers never see a partial run"]
+          },
+          {
+            "id": "serve",
+            "label": "Serve",
+            "shape": "api",
+            "chip": "SpendLens API",
+            "kicker": "API",
+            "title": "SpendLens API",
+            "resource": "/api/spendlens",
+            "lines": ["read-only · roles checked on the server"]
+          },
+          {"id": "gateway", "label": "", "shape": "gateway", "chip": "Gateway", "title": "Contoso gateway"},
+          {
+            "id": "people",
+            "label": "People",
+            "shape": "screens",
+            "screens": [
+              {"title": "Overview", "kpis": ["12,480", "9%", "6%", "85%"]},
+              {"title": "Budget quality", "kpis": ["212 vague", "198 no vendors"]},
+              {"title": "Data health"}
+            ],
+            "chip": "SpendLens pages",
+            "kicker": "People",
+            "title": "SpendLens pages",
+            "lines": ["Overview · Budget quality · Data health", "Viewer · Reviewer · Admin"]
+          }
+        ],
+        "signals": [
+          {"from": "serve", "to": "compute", "label": "Refresh starts a run"},
+          {"from": "serve", "to": "sources", "label": "Freshness check · cached 5 min", "wide": true}
+        ]
+      },
+      "beats": [
+        {"id": "a1", "focus": "wide", "text": "Under the hood, two read-only data sources feed it."},
+        {"id": "a2", "focus": "sources", "text": "contosofin-prod holds budgets and purchases; the invoice ledger holds what each purchase paid."},
+        {
+          "id": "a3",
+          "focus": "compute",
+          "text": "Every six hours, or on refresh, an analysis job reads the last thirty days and applies the same rules."
+        },
+        {"id": "a4", "focus": "store", "text": "It writes a snapshot to the database, and publishes by moving a single pointer."},
+        {
+          "id": "a5",
+          "focus": ["serve", "gateway", "people"],
+          "text": "The SpendLens API serves it read-only, through the gateway, to the SpendLens pages."
+        }
+      ]
+    },
+    {
+      "id": "fresh",
+      "kind": "slide",
+      "chapter": "Data freshness",
+      "slide": {
+        "type": "freshness",
+        "title": "A 30-day rolling window, recomputed every run",
+        "timeline": {
+          "windowStart": 25,
+          "before": "Older purchases: not analyzed",
+          "window": "Purchases approved in the last 30 days → their budgets and invoices",
+          "ghost": ["‹ older than 30 days roll off", "new purchases enter ›"],
+          "now": "Latest analysis · Dec 2, 9:00 AM",
+          "ticks": [{"at": 0, "label": "Oct 23"}, {"at": 25, "label": "Nov 2"}, {"at": 50, "label": "Nov 12"}, {"at": 75, "label": "Nov 22"}]
+        },
+        "facts": [
+          {"icon": "refresh", "text": "Scheduled every 6 hours"},
+          {"icon": "users", "text": "Refresh analysis on demand (Reviewers)"},
+          {"icon": "clock", "text": "Full recompute in about 2 minutes"}
+        ],
+        "guards": [
+          {"when": "If a source is", "condition": "Older than 24 hours", "result": "Insufficient signal, never drift", "tone": "gray"},
+          {"when": "If budgets are", "condition": "Older than 12 hours", "result": "Confidence capped", "tone": "yellow", "icon": "gauge"},
+          {"when": "If an invoice is", "condition": "Missing under 48 hours", "result": "Pending, re-checked", "tone": "blue", "icon": "clock"},
+          {"when": "If a run", "condition": "Fails", "result": "Previous results kept", "tone": "green", "icon": "shield"}
+        ]
+      },
+      "beats": [
+        {"id": "fr1", "step": 3, "text": "Freshness is a thirty-day rolling window, recomputed every run: new purchases enter, old ones roll off."},
+        {"id": "fr2", "step": 4, "text": "Runs are scheduled every six hours, and reviewers can refresh on demand."},
+        {"id": "fr3", "step": 5, "text": "Stale data never reads as drift, and a failed run keeps the last good results."},
+        {"id": "fr4", "step": 5, "text": "That's SpendLens: what each budget approved, versus what was actually spent."}
+      ]
+    }
+  ]
+}

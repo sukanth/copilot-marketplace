@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpendLens · Contoso Finance</title>
+<!-- Fictional mock product for the skill's example and smoke test. All names and numbers are made up. -->
+<style>
+@font-face{font-family:"Inter";src:url("../engine/fonts/InterVariable.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url("../engine/fonts/JetBrainsMono-Variable.ttf") format("truetype");font-weight:100 800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",sans-serif;background:#f4f6f9;color:#1b2533;font-size:15px}
+header{background:#fff;border-bottom:1px solid #e2e7ee;padding:0 40px;height:62px;display:flex;align-items:center;gap:30px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(140deg,#3aa0ff,#0f6cbd)}
+nav{display:flex;gap:6px}
+nav a{padding:8px 14px;border-radius:8px;color:#4a5a70;text-decoration:none;font-weight:600}
+nav a.on{background:#e7f0fc;color:#0f6cbd}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;color:#4a5a70;font-weight:600}
+.who b{width:30px;height:30px;border-radius:50%;background:#c9d7ea;display:grid;place-items:center;color:#1b2533;font-size:13px}
+main{padding:28px 40px 70px}
+h1{font-size:28px;font-weight:720;letter-spacing:-.01em}
+h2{font-size:19px;font-weight:700}
+.sub{color:#5b6b80;margin-top:6px;line-height:1.45}
+.fresh{margin-top:18px;background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.fresh .dot{width:10px;height:10px;border-radius:50%;background:#2fa44f}
+.fresh p{flex:1;color:#3c4a5c}
+.btn{font:inherit;font-weight:600;border:1px solid #cfd8e3;background:#fff;border-radius:8px;padding:8px 14px;color:#1b2533}
+.btn.primary{background:#0f6cbd;border-color:#0f6cbd;color:#fff}
+.tools{margin-top:18px;display:flex;gap:14px;align-items:center}
+.search{display:flex;gap:8px;flex:1}
+.search input{flex:1;font:inherit;border:1px solid #cfd8e3;border-radius:8px;padding:9px 12px;background:#fff}
+.sel{display:flex;align-items:center;gap:8px;border:1px solid #cfd8e3;border-radius:8px;padding:6px 10px;background:#fff;color:#5b6b80;font-weight:600}
+.sel select{font:inherit;border:0;background:transparent;color:#1b2533}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.card{background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:18px 20px;border-top:4px solid #5b8fd6}
+.card.ok{border-top-color:#2fa44f}.card.warn{border-top-color:#e8833a}.card.muted{border-top-color:#8a9bb0}
+.card .k{color:#5b6b80;font-weight:600}
+.card .v{font-size:34px;font-weight:760;margin-top:8px}
+.card .d{color:#5b6b80;margin-top:6px;line-height:1.4}
+.panel{margin-top:22px;background:#fff;border:1px solid #e2e7ee;border-radius:12px;padding:20px 22px}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b7b90;text-align:left;padding:8px 10px;border-bottom:1px solid #e2e7ee}
+td{padding:12px 10px;border-bottom:1px solid #eef1f5;vertical-align:middle}
+.wf td:first-child{width:300px;font-weight:600}
+.wf td:last-child{width:110px;text-align:right;font-weight:700}
+.bar{height:16px;border-radius:5px;background:#2f8fdf}
+.bar.warn{background:#e8833a}
+code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#eef2f7;border:1px solid #dde4ed;border-radius:6px;padding:2px 8px}
+.tog{font:inherit;border:1px solid #cfd8e3;background:#fff;border-radius:6px;width:28px;height:28px;margin-right:8px}
+.sub2{color:#6b7b90;font-size:13px;margin-top:3px;margin-left:40px}
+.ob{display:flex;height:12px;width:160px;border-radius:4px;overflow:hidden;background:#eef1f5}
+.ob i{display:block}.ob .g{background:#2fa44f}.ob .o{background:#e8833a}.ob .n{background:#a9b6c6}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.pill.rec{background:#fdeee2;color:#b45a12}.pill.iso{background:#eef1f5;color:#4a5a70}.pill.warn{background:#fdeee2;color:#b45a12}
+.evp{background:#f7f9fc;border:1px solid #e2e7ee;border-radius:10px;padding:16px 18px;margin:4px 0 6px 40px}
+.evp h3{font-size:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i></i>SpendLens</div>
+  <nav><a class="on" href="#">Overview</a><a href="#">Budget quality</a><a href="#">Data health</a></nav>
+  <div class="who" data-testid="account-menu"><b>AE</b>Avery Example</div>
+</header>
+<main>
+  <h1>Spend drift detection</h1>
+  <p class="sub">How the purchases under each budget compare with what the budget approved, from the latest analysis.</p>
+  <section class="fresh" aria-label="Freshness">
+    <span class="dot"></span>
+    <p><b>Analysis completed Dec 2, 2026, 9:00 AM</b> · Ledger data through 8:40 AM · Budgets as of 8:15 AM</p>
+    <button class="btn">Source details</button><button class="btn primary">Refresh analysis</button>
+  </section>
+  <div class="tools">
+    <div role="search" class="search"><input aria-label="Look up" placeholder="Look up a purchase or budget"><button class="btn primary">Look up</button></div>
+    <label class="sel">Cost center <select><option>All cost centers</option></select></label>
+    <label class="sel">Vendor <select><option>All vendors</option></select></label>
+  </div>
+  <section aria-labelledby="sum">
+    <ul class="cards" id="sum">
+      <li class="card"><div class="k">Purchases under a budget</div><div class="v">12,480</div><div class="d">All cost centers, last 30 days</div></li>
+      <li class="card ok"><div class="k">Within budget</div><div class="v">9%</div><div class="d">1,124 of 12,480</div></li>
+      <li class="card warn"><div class="k">Potential drift</div><div class="v">6%</div><div class="d">748 of 12,480: something bought was not approved</div></li>
+      <li class="card muted"><div class="k">Insufficient signal</div><div class="v">85%</div><div class="d">10,608 of 12,480: the budget is too vague to check</div></li>
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>From budgeted purchases to a comparison</h2>
+    <p class="sub">Each bar shows the purchases still comparable after that step.</p>
+    <table class="wf"><tbody>
+      <tr><td>Purchases under a budget</td><td><div class="bar" style="width:100%"></div></td><td>12,480</td></tr>
+      <tr><td>Budget lists its vendors</td><td><div class="bar" style="width:25%"></div></td><td>3,120</td></tr>
+      <tr><td>Invoice recorded</td><td><div class="bar" style="width:12.9%"></div></td><td>1,610</td></tr>
+      <tr><td>Outside the budget</td><td><div class="bar warn" style="width:6%"></div></td><td>748</td></tr>
+    </tbody></table>
+  </section>
+  <section class="panel">
+    <h2>Budgets</h2>
+    <p class="sub">Ranked by review priority: potential drift first, then risk.</p>
+    <table class="rank" aria-label="Budgets, ranked by review priority">
+      <thead><tr><th>Budget</th><th>Approved vendors</th><th>Risk mix</th><th>Outcomes</th><th>Purchases</th><th>Recurrence</th></tr></thead>
+      <tbody>
+        <tr id="r0"><td><button class="tog" aria-label="Purchases" onclick="toggle()">▸</button><b>Marketing events FY27</b><div class="sub2">Cost center 4410</div></td>
+          <td><code>fabrikam</code></td><td>4 High · 2 Low</td><td><div class="ob"><i class="g" style="width:11%"></i><i class="o" style="width:67%"></i><i class="n" style="width:22%"></i></div></td><td>9</td><td><span class="pill rec">Recurring</span></td></tr>
+        <tr id="ev" hidden><td colspan="6"><div class="evp">
+          <h3>Evidence · purchase PO-20481</h3>
+          <table aria-label="Approved versus observed"><thead><tr><th>Comparison</th><th>Approved in the budget</th><th>Observed in the purchase</th><th>Result</th></tr></thead>
+            <tbody><tr><td>Vendor</td><td id="evA"><code>fabrikam</code></td><td id="evO"><code>northwind</code> (not approved)</td><td id="evR"><span class="pill warn">Outside the budget</span></td></tr></tbody></table>
+        </div></td></tr>
+        <tr><td><button class="tog">▸</button><b>Cloud platform Q4</b><div class="sub2">Cost center 2290</div></td><td><code>contoso-cloud</code></td><td>2 High · 5 Low</td><td><div class="ob"><i class="g" style="width:40%"></i><i class="o" style="width:30%"></i><i class="n" style="width:30%"></i></div></td><td>7</td><td><span class="pill iso">Isolated</span></td></tr>
+        <tr><td><button class="tog">▸</button><b>Field travel EMEA</b><div class="sub2">Cost center 3104</div></td><td><code>margie-travel</code></td><td>1 High · 6 Low</td><td><div class="ob"><i class="g" style="width:55%"></i><i class="o" style="width:15%"></i><i class="n" style="width:30%"></i></div></td><td>12</td><td><span class="pill iso">Isolated</span></td></tr>
+        <tr><td><button class="tog">▸</button><b>Facilities maintenance</b><div class="sub2">Cost center 1187</div></td><td><code>adventure-works</code></td><td>3 Low</td><td><div class="ob"><i class="g" style="width:70%"></i><i class="o" style="width:10%"></i><i class="n" style="width:20%"></i></div></td><td>5</td><td><span class="pill iso">Isolated</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<script>function toggle() { const e = document.getElementById('ev'); e.hidden = !e.hidden; }</script>
+</body>
+</html>

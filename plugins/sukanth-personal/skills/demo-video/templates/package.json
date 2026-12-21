@@ -1,0 +1,14 @@
+{
+  "name": "demo-video",
+  "private": true,
+  "type": "module",
+  "description": "Narrated demo video project (built with the demo-video skill)",
+  "scripts": {
+    "capture": "node capture/capture.mjs",
+    "build": "python engine/build.py ."
+  },
+  "dependencies": {
+    "playwright": "^1.63.0",
+    "three": "0.170.0"
+  }
+}

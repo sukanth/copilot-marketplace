@@ -1,0 +1,9 @@
+{
+  "name": "sukanth-personal",
+  "description": "Personal skills, the Bicep Planning agent and canvas extensions for the GitHub Copilot app and CLI.",
+  "version": "1.0.0",
+  "author": { "name": "Sukanth Gunda", "url": "https://github.com/sukanth" },
+  "homepage": "https://github.com/sukanth/copilot-marketplace/tree/main/plugins/sukanth-personal",
+  "repository": "https://github.com/sukanth/copilot-marketplace",
+  "keywords": ["skills", "agents", "canvas", "extensions"]
+}
