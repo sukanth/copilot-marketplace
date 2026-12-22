@@ -14,7 +14,6 @@ versions and the app keeps them updated.
 | Skill | `autonomous-delivery` | Orchestrator-worker delivery (v2.1.0, MIT, Evan Boyle) |
 | Skill | `demo-video` | Narrated demo videos from real evidence |
 | Skill | `pr-review` | Multi-model consensus PR review for Azure DevOps and GitHub |
-| Skill | `grilling`, `grill-me` | Stress-test a plan (MIT, mattpocock/skills); `grill-me` is an alias |
 | Agent | `Bicep Planning` | `agents/bicep-plan.agent.md` (MIT, github/awesome-copilot) |
 | Canvas extension | `capability-atlas` | Search and manage skills, MCP servers, plugins, agents and canvases |
 | Canvas extension | `gmail-triage` | Gmail Triage Desk |
