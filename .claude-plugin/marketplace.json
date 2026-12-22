@@ -12,7 +12,7 @@
     {
       "name": "sukanth-personal",
       "source": "./plugins/sukanth-personal",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Personal skills (autonomous-delivery, demo-video, pr-review), the Bicep Planning agent and canvas extensions (Capability Atlas, Gmail Triage Desk, Personal To-Dos, Session Manager).",
       "author": { "name": "Sukanth Gunda", "url": "https://github.com/sukanth" },
       "keywords": ["skills", "agents", "canvas", "extensions", "personal"],
